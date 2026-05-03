@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>😈 Prank Simulator | Klik Jika Berani</title>
+    <style>
+        * {
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: linear-gradient(145deg, #1a1f2e 0%, #0c0f17 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', 'Poppins', system-ui, -apple-system, 'Inter', sans-serif;
+            padding: 20px;
+        }
+
+        /* KONTINER UTAMA */
+        .prank-container {
+            max-width: 550px;
+            width: 100%;
+            background: rgba(20, 25, 40, 0.7);
+            backdrop-filter: blur(12px);
+            border-radius: 76px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.1);
+            padding: 20px 24px 40px;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        /* area prank utama */
+        .prank-card {
+            background: #0e0e1aee;
+            border-radius: 48px;
+            padding: 25px 20px 35px;
+            box-shadow: inset 0 2px 5px rgba(0,0,0,0.4), 0 15px 25px rgba(0,0,0,0.3);
+            border: 1px solid #2a2e44;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin: 0 0 8px 0;
+            background: linear-gradient(135deg, #FFD166, #FF6B6B);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .sub {
+            color: #a3b3d6;
+            font-weight: 500;
+            margin-bottom: 30px;
+            border-bottom: 1px dashed #334155;
+            display: inline-block;
+            padding-bottom: 8px;
+        }
+
+        /* TOMBOL PRANK */
+        .trap-button {
+            background: radial-gradient(circle at 30% 10%, #ff4d4d, #aa2e2e);
+            border: none;
+            padding: 18px 32px;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-shadow: 0 2px 3px black;
+            border-radius: 120px;
+            cursor: pointer;
+            box-shadow: 0 10px 0 #611f1f;
+            transition: 0.07s linear;
+            width: 80%;
+            max-width: 280px;
+            margin: 15px auto;
+            display: block;
+            letter-spacing: 2px;
+            font-family: monospace;
+        }
+
+        .trap-button:active {
+            transform: translateY(4px);
+            box-shadow: 0 6px 0 #611f1f;
+        }
+
+        /* area efek panik */
+        .prank-area {
+            min-height: 180px;
+            background: #03050b;
+            margin: 28px 10px;
+            border-radius: 40px;
+            padding: 20px;
+            transition: all 0.2s ease;
+            border: 1px solid #2c314a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .message-box {
+            font-size: 1.6rem;
+            font-weight: bold;
+            background: #00000088;
+            backdrop-filter: blur(8px);
+            padding: 12px 24px;
+            border-radius: 60px;
+            transition: 0.1s;
+            color: #ffe8b6;
+        }
+
+        .counter {
+            font-size: 3rem;
+            font-family: monospace;
+            font-weight: 800;
+            background: linear-gradient(45deg, gold, orange);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 5px rgba(0,0,0,0.3);
+        }
+
+        .jumpscare-area {
+            margin: 12px auto;
+            font-size: 3rem;
+            animation: shakeEffect 0.3s infinite;
+        }
+
+        @keyframes shakeEffect {
+            0% { transform: translate(1px, 1px);}
+            25% { transform: translate(-2px, 0px);}
+            50% { transform: translate(2px, -1px);}
+            75% { transform: translate(-1px, 2px);}
+            100% { transform: translate(0,0);}
+        }
+
+        .glitch {
+            animation: textGlitch 0.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes textGlitch {
+            0% { text-shadow: -2px 0 red, 2px 0 blue; letter-spacing: 1px;}
+            100% { text-shadow: 2px 0 cyan, -2px 0 magenta; letter-spacing: -0.5px;}
+        }
+
+        .reset-btn {
+            background: #2d3748;
+            border: none;
+            color: #cbd5e6;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 15px;
+            backdrop-filter: blur(4px);
+        }
+
+        .reset-btn:hover {
+            background: #4a5568;
+            color: white;
+            transform: scale(0.97);
+        }
+
+        footer {
+            font-size: 0.75rem;
+            color: #5e6f8d;
+            margin-top: 28px;
+            opacity: 0.8;
+        }
+
+        /* efek layar getar */
+        .vibrate-effect {
+            animation: screenShake 0.08s linear 5;
+        }
+
+        @keyframes screenShake {
+            0% { transform: translate(0,0);}
+            25% { transform: translate(4px, -2px);}
+            50% { transform: translate(-3px, 3px);}
+            75% { transform: translate(2px, -3px);}
+            100% { transform: translate(0,0);}
+        }
+
+        .blink-bg {
+            animation: bgFlash 0.08s 6 alternate;
+        }
+
+        @keyframes bgFlash {
+            from { background-color: #ff000077; box-shadow: 0 0 20px red;}
+            to { background-color: transparent; box-shadow: none;}
+        }
+
+        button {
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+<div class="prank-container" id="prankApp">
+    <div class="prank-card">
+        <h1>
+            ⚠️ TOMBOY PRANK ⚠️
+            <span>🎭</span>
+        </h1>
+        <div class="sub">『 klik tombol bawah, siap kena tipu 』</div>
+
+        <!-- Area pusat prank / reaksi -->
+        <div class="prank-area" id="prankArea">
+            <div class="message-box" id="dynamicMsg">
+                👻 Belum ada yang terjadi...
+            </div>
+            <div id="specialEffectZone">
+                <!-- efek dinamis di sini -->
+            </div>
+            <div class="counter" id="clickCounterDisplay">0</div>
+            <div style="font-size: 0.8rem; color:#8696b5;">Jumlah klik tombol 👇</div>
+        </div>
+
+        <!-- Tombol jebakan utama -->
+        <button class="trap-button" id="prankBtn">💣 KLIK AKU 💣</button>
+
+        <!-- tombol reset keadaan -->
+        <button class="reset-btn" id="resetBtn">⟳ Reset Prank & Tenang ⟳</button>
+        <footer>
+            ⚡ Prank interaktif | Setiap klik makin kacau! <br>
+            (jangan takut, tidak bahaya, bisa direset)
+        </footer>
+    </div>
+</div>
+
+<script>
+    (function(){
+        // ----- STATE VARIABEL PRANK YANG NAIK TINGKAT -----
+        let clickCount = 0;          // jumlah klik tombol prank
+        let panicMode = false;        // mode kiamat visual
+        let shakeInterval = null;     // interval getar layar
+        let glitchInterval = null;     // interval glitch teks
+        let flashInterval = null;      // interval kilat
+        
+        // DOM Elements
+        const prankBtn = document.getElementById('prankBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const dynamicMsg = document.getElementById('dynamicMsg');
+        const clickCounterDisplay = document.getElementById('clickCounterDisplay');
+        const prankAreaDiv = document.getElementById('prankArea');
+        const specialZone = document.getElementById('specialEffectZone');
+        const mainContainer = document.querySelector('.prank-container');
+        
+        // fungsi membersihkan semua interval efek berbahaya
+        function clearAllPrankEffects() {
+            if (shakeInterval) {
+                clearInterval(shakeInterval);
+                shakeInterval = null;
+            }
+            if (glitchInterval) {
+                clearInterval(glitchInterval);
+                glitchInterval = null;
+            }
+            if (flashInterval) {
+                clearInterval(flashInterval);
+                flashInterval = null;
+            }
+            // hapus kelas getar pada body & container
+            document.body.classList.remove('vibrate-effect');
+            if(mainContainer) mainContainer.classList.remove('blink-bg');
+            // hapus semua kelas glitch dll
+            dynamicMsg.classList.remove('glitch');
+            const anyGlitch = document.querySelectorAll('.glitch-text-temp');
+            anyGlitch.forEach(el => el.classList.remove('glitch-text-temp'));
+            // reset background prankArea
+            if(prankAreaDiv) prankAreaDiv.style.background = "";
+            // hapus animasi khusus dari specialZone children
+            if(specialZone) {
+                specialZone.innerHTML = ''; // bersihkan jumpscare temporer
+            }
+            // hapus semua interval style inline yang merusak
+            document.body.style.transform = '';
+            document.body.style.transition = '';
+            if(mainContainer) mainContainer.style.boxShadow = '';
+        }
+        
+        // fungsi stop total semua efek prank + reset state tapi tidak mereset klik (opsional, nanti di resetBtn reset semua)
+        function fullReset() {
+            // matikan semua efek kacau
+            clearAllPrankEffects();
+            // reset flag panic mode
+            panicMode = false;
+            // reset counter klik ke 0
+            clickCount = 0;
+            updateClickCounter();
+            // ubah pesan kembali normal
+            dynamicMsg.innerHTML = '😌 Prank direset! Klik lagi jika ingin kacau balau.';
+            dynamicMsg.style.color = '#ffe8b6';
+            dynamicMsg.classList.remove('glitch');
+            // hapus efek tambahan
+            if(prankAreaDiv) {
+                prankAreaDiv.style.background = '#03050b';
+                prankAreaDiv.style.border = '1px solid #2c314a';
+            }
+            if(specialZone) {
+                specialZone.innerHTML = '';
+            }
+            // reset semua state ke awal
+            document.body.classList.remove('vibrate-effect');
+            if(mainContainer) {
+                mainContainer.classList.remove('blink-bg');
+                mainContainer.style.transform = '';
+            }
+            // hilangkan efek inline gila
+            dynamicMsg.style.textShadow = 'none';
+        }
+        
+        // update counter display
+        function updateClickCounter() {
+            clickCounterDisplay.innerText = clickCount;
+        }
+        
+        // Efek berdasarkan jumlah klik (prank progresif)
+        function applyPrankByCount(count) {
+            // update pesan tergantung jumlah klik
+            if(count === 1) {
+                dynamicMsg.innerHTML = '🤡 Haha! Kamu kepencet! 🫵';
+                simpleShakeEffect(200);
+            } 
+            else if(count === 2) {
+                dynamicMsg.innerHTML = '😱 Lho kok diklik lagi? 🌀 Mulai ada yang aneh...';
+                shortScreenFlash();
+            }
+            else if(count === 3) {
+                dynamicMsg.innerHTML = '👹👹 PERINGATAN! ADA YANG MEMANTAU! 👹👹';
+                createFakeJumpscare("👁️‍🗨️  WASPADA  👁️‍🗨️");
+                document.body.style.transform = 'rotate(0.5deg)';
+                setTimeout(() => document.body.style.transform = '', 300);
+            }
+            else if(count === 4) {
+                dynamicMsg.innerHTML = '💀 TEKAN TERUS... NANTI KENA GHOST 💀';
+                createFakeJumpscare("👻 HANTU COPAS! 👻");
+                startTempShake(400);
+            }
+            else if(count === 5) {
+                dynamicMsg.innerHTML = '🔥🔥 PRANK LEVEL 5 : LAYAR GETAR + PESAN GILA 🔥🔥';
+                startContinuousShake(150); // getar intermiten
+                dynamicMsg.classList.add('glitch');
+                createFakeJumpscare("⚡ GETARAN MAKSIMAL ⚡");
+            }
+            else if(count === 6) {
+                dynamicMsg.innerHTML = '😈 KAMU SUKA RISIKO? INI DIA SUARA DALAM KEPALAMU 😈';
+                playMentalEffect();
+                startBgFlash();
+            }
+            else if(count === 7) {
+                dynamicMsg.innerHTML = '🤯 SELAMAT! KAMU TELAH MENGUNDANG HACKER PANTAI 🤯';
+                createFakeJumpscare("💻 PRANK HACKING SIMULASI 💻");
+                document.body.style.background = 'radial-gradient(circle, #200, #000)';
+                setTimeout(() => document.body.style.background = '', 800);
+                bigScreenShake();
+            }
+            else if(count === 8) {
+                dynamicMsg.innerHTML = '🧨 GILA! KAMU MASIH KLIK? SELURUH LAYAR BERGETAR 🧨';
+                startContinuousShake(80);
+                startBgFlash();
+                dynamicMsg.classList.add('glitch');
+                createFakeJumpscare("💥💥💥 BOOM! 💥💥💥");
+            }
+            else if(count === 9) {
+                dynamicMsg.innerHTML = '☠️ PERINGATAN AKHIR! SATU LAGI BISA JADI APILL !! ☠️';
+                for(let i=0;i<3;i++) setTimeout(()=>bigScreenShake(), i*100);
+                createFakeJumpscare("⚠️⚠️ SATU LAGI! ⚠️⚠️");
+            }
+            else if(count >= 10) {
+                // MODE APOCALYPSE PRANK
+                dynamicMsg.innerHTML = '💢💢💢 KAMU TELAH MEMBUKA DIMENSI PRANK ABADI 💢💢💢';
+                dynamicMsg.style.fontSize = '1.8rem';
+                dynamicMsg.classList.add('glitch');
+                startContinuousShake(50);
+                startBgFlash(80);
+                createFakeJumpscare("🌀 PORTAL PRANK SELAMANYA 🌀", true);
+                if(!panicMode) {
+                    panicMode = true;
+                    // tambahkan efek teks berubah-ubah setiap detik
+                    if(glitchInterval) clearInterval(glitchInterval);
+                    glitchInterval = setInterval(() => {
+                        if(panicMode) {
+                            const randomTexts = ["👾 PRANK OVERDRIVE 👾", "✨ KAMU TIDAK BISA KABUR ✨", "🔁 RESET TOMBOL RENDAH HATI 🔁", "🎭 TERUS DI PRANK SAMPAI RESET 🎭"];
+                            if(dynamicMsg && !dynamicMsg.innerText.includes("RESET")) {
+                                dynamicMsg.innerHTML = randomTexts[Math.floor(Math.random() * randomTexts.length)];
+                            }
+                        } else {
+                            if(glitchInterval) clearInterval(glitchInterval);
+                        }
+                    }, 1200);
+                }
+                // Efek suara? pakai getaran visual aja biar aman
+                // juga ada pesan yang muter
+            }
+            
+            // efek tambahan berdasarkan count untuk membuat lebih prank
+            if(count > 2 && count % 2 === 0) {
+                addRandomFloatingEmoji();
+            }
+            if(count > 5 && count % 3 === 0) {
+                simulateFakeCursor();
+            }
+        }
+        
+        // Efek-efek pendukung
+        
+        function simpleShakeEffect(duration) {
+            document.body.classList.add('vibrate-effect');
+            setTimeout(() => document.body.classList.remove('vibrate-effect'), duration);
+        }
+        
+        function shortScreenFlash() {
+            if(mainContainer) {
+                mainContainer.classList.add('blink-bg');
+                setTimeout(() => mainContainer.classList.remove('blink-bg'), 400);
+            }
+        }
+        
+        function startTempShake(durationMs) {
+            document.body.classList.add('vibrate-effect');
+            setTimeout(() => document.body.classList.remove('vibrate-effect'), durationMs);
+        }
+        
+        function startContinuousShake(intervalMs = 100) {
+            if(shakeInterval) clearInterval(shakeInterval);
+            shakeInterval = setInterval(() => {
+                if(clickCount >= 5 || panicMode) {
+                    document.body.classList.add('vibrate-effect');
+                    setTimeout(() => document.body.classList.remove('vibrate-effect'), 60);
+                } else {
+                    if(shakeInterval) clearInterval(shakeInterval);
+                }
+            }, intervalMs);
+        }
+        
+        function startBgFlash(interval = 180) {
+            if(flashInterval) clearInterval(flashInterval);
+            flashInterval = setInterval(() => {
+                if(clickCount >= 6 || panicMode) {
+                    if(mainContainer) mainContainer.classList.add('blink-bg');
+                    setTimeout(() => {
+                        if(mainContainer) mainContainer.classList.remove('blink-bg');
+                    }, 100);
+                } else {
+                    if(flashInterval) clearInterval(flashInterval);
+                }
+            }, interval);
+        }
+        
+        function bigScreenShake() {
+            document.body.style.transform = 'translate(0px, 0px)';
+            let intensity = 8;
+            let interval = setInterval(() => {
+                if(intensity <= 0) {
+                    clearInterval(interval);
+                    document.body.style.transform = '';
+                    return;
+                }
+                const x = (Math.random() - 0.5) * intensity;
+                const y = (Math.random() - 0.5) * intensity;
+                document.body.style.transform = `translate(${x}px, ${y}px)`;
+                intensity -= 1.5;
+            }, 35);
+        }
+        
+        function createFakeJumpscare(text, isBig = false) {
+            const jumpDiv = document.createElement('div');
+            jumpDiv.className = 'jumpscare-area';
+            jumpDiv.style.fontSize = isBig ? '4rem' : '2.8rem';
+            jumpDiv.style.fontWeight = 'bold';
+            jumpDiv.style.textAlign = 'center';
+            jumpDiv.style.animation = 'shakeEffect 0.2s infinite';
+            jumpDiv.innerText = text;
+            if(specialZone) {
+                specialZone.innerHTML = '';
+                specialZone.appendChild(jumpDiv);
+                setTimeout(() => {
+                    if(specialZone && specialZone.firstChild === jumpDiv) {
+                        jumpDiv.remove();
+                    }
+                }, 1500);
+            }
+        }
+        
+        function playMentalEffect() {
+            // efek mental: rubah warna teks berganti2
+            const originalMsg = dynamicMsg.innerText;
+            let count = 0;
+            const interval = setInterval(() => {
+                if(count > 10 || !dynamicMsg || clickCount < 6) {
+                    clearInterval(interval);
+                    if(dynamicMsg && clickCount < 6) dynamicMsg.style.color = '#ffe8b6';
+                    return;
+                }
+                const colors = ['#ff4646', '#ffd966', '#6effb0', '#ff6eff', '#46b3ff'];
+                dynamicMsg.style.color = colors[count % colors.length];
+                count++;
+            }, 120);
+            setTimeout(() => clearInterval(interval), 1500);
+        }
+        
+        function addRandomFloatingEmoji() {
+            const emojis = ['💢', '💀', '👻', '🤡', '🎃', '😱', '👾', '🔥'];
+            const emoji = emojis[Math.floor(Math.random() * emojis.length)];
+            const floatDiv = document.createElement('div');
+            floatDiv.innerText = emoji;
+            floatDiv.style.position = 'fixed';
+            floatDiv.style.fontSize = '2rem';
+            floatDiv.style.left =
